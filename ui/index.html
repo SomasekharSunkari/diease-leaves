@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plant Disease Detector — AI Powered</title>
+  <meta name="description"
+    content="Upload a leaf image and get instant AI-powered plant disease diagnosis with treatment recommendations." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ── Navigation ─────────────────────────────── -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="/" class="nav-logo">
+        <div class="nav-logo-icon">🌿</div>
+        PlantAI
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">🔍 Diagnose</a></li>
+        <li><a href="./library.html">📚 Disease Library</a></li>
+        <li><a href="./analytics.html">📊 Analytics</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── Hero ───────────────────────────────────── -->
+  <section class="hero container">
+    <div class="hero-tag fade-in">
+      <span>🤖</span> MobileNetV3 + CBAM Attention
+    </div>
+    <h1 class="fade-in fade-in-delay-1">
+      Detect Plant Diseases<br />
+      <span class="gradient-text">Instantly with AI</span>
+    </h1>
+    <p class="hero-subtitle fade-in fade-in-delay-2">
+      Upload a leaf photo and get an accurate diagnosis, confidence score,
+      and treatment recommendation in under a second.
+    </p>
+  </section>
+
+  <div class="container section" style="padding-top:0">
+
+    <!-- Model not trained warning -->
+    <div id="model-warning" class="warning-banner" style="display:none">
+      <div class="warning-banner-icon">⚠️</div>
+      <div class="warning-banner-text">
+        <strong>Model not trained yet.</strong> Run <code>train.bat</code> to train the model first.
+        Until then, predictions are unavailable.
+      </div>
+    </div>
+
+    <!-- ── Upload Card ─────────────────────────── -->
+    <div class="card fade-in fade-in-delay-3" style="margin-bottom:24px">
+      <h2 style="margin-bottom:20px">Upload Leaf Image</h2>
+
+      <div id="upload-zone" class="upload-zone">
+        <div id="upload-prompt">
+          <span class="upload-icon">🍃</span>
+          <h3 style="margin-bottom:8px">Drag &amp; drop your leaf photo here</h3>
+          <p style="margin-bottom:20px">Supports JPG, PNG, WEBP</p>
+          <button class="btn btn-primary" onclick="event.stopPropagation()">
+            📁 Choose File
+          </button>
+        </div>
+        <div id="preview-wrap" style="display:none">
+          <img id="preview-img" style="max-height:320px;max-width:100%;border-radius:12px;object-fit:cover"
+            alt="Leaf preview" />
+        </div>
+      </div>
+      <input type="file" id="file-input" accept="image/*" style="display:none" />
+
+      <div style="display:flex;gap:12px;margin-top:16px;flex-wrap:wrap">
+        <button id="analyze-btn" class="btn btn-primary" disabled>
+          🔬 Analyze Disease
+        </button>
+        <button id="try-another" class="btn btn-outline">
+          🔄 Try Another Image
+        </button>
+      </div>
+    </div>
+
+    <!-- ── Loading ────────────────────────────── -->
+    <div id="loading" style="display:none;justify-content:center;align-items:center;gap:16px;padding:40px">
+      <div class="spinner"></div>
+      <p>Analyzing with AI model...</p>
+    </div>
+
+    <!-- ── Result ─────────────────────────────── -->
+    <div id="result" style="display:none">
+
+      <!-- Top header -->
+      <div class="card" style="margin-bottom:20px">
+        <div style="display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap">
+          <div id="r-emoji" style="font-size:3rem;flex-shrink:0"></div>
+          <div style="flex:1;min-width:200px">
+            <div class="result-section-title">Detected Disease</div>
+            <div id="r-name" class="result-disease-name"></div>
+            <div id="r-badge" style="margin-top:8px"></div>
+          </div>
+          <div style="min-width:160px">
+            <div class="result-section-title">Confidence</div>
+            <div id="r-confidence-pct" style="font-size:2rem;font-weight:800;color:var(--accent-light)"></div>
+            <div class="confidence-bar-wrap" style="width:160px">
+              <div id="r-confidence-bar" class="confidence-bar" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px">
+
+        <!-- Disease info -->
+        <div class="card">
+          <div class="result-section-title">Disease Information</div>
+          <div class="info-row">
+            <div class="info-icon">🌱</div>
+            <div>
+              <div class="info-label">Plant</div>
+              <div id="r-plant" class="info-value"></div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">🦠</div>
+            <div>
+              <div class="info-label">Pathogen</div>
+              <div id="r-pathogen" class="info-value"></div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">🔍</div>
+            <div>
+              <div class="info-label">Symptoms</div>
+              <div id="r-symptoms" class="info-value"></div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">⏱️</div>
+            <div>
+              <div class="info-label">Inference Time</div>
+              <div id="r-ms" class="info-value"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Treatment & Prevention -->
+        <div class="card">
+          <div class="result-section-title" style="margin-bottom:12px">💊 Treatment</div>
+          <p id="r-treatment" style="color:var(--text-primary);font-size:0.95rem;margin-bottom:20px"></p>
+          <hr class="divider" />
+          <div class="result-section-title" style="margin-bottom:12px">🛡️ Prevention</div>
+          <p id="r-prevention" style="color:var(--text-primary);font-size:0.95rem"></p>
+        </div>
+
+        <!-- Top 3 alternatives -->
+        <div class="card">
+          <div class="result-section-title" style="margin-bottom:14px">Top 3 Predictions</div>
+          <div id="r-top3"></div>
+          <hr class="divider" />
+          <p style="font-size:0.82rem;color:var(--text-muted)">
+            Higher confidence = more certain. Consult an agronomist for critical decisions.
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── Footer ─────────────────────────────────── -->
+  <footer
+    style="text-align:center;padding:32px 24px;color:var(--text-muted);font-size:0.85rem;border-top:1px solid rgba(255,255,255,0.05);margin-top:40px">
+    🌿 PlantAI — MobileNetV3+CBAM · PlantVillage Dataset · Built with FastAPI &amp; PyTorch
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+
+</html>

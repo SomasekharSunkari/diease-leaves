@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Disease Library — PlantAI</title>
+    <meta name="description" content="Browse all 10 plant diseases with symptoms, pathogens, and treatment guides." />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- ── Navigation ─────────────────────────────── -->
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="/" class="nav-logo">
+                <div class="nav-logo-icon">🌿</div>
+                PlantAI
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">🔍 Diagnose</a></li>
+                <li><a href="library.html" class="active">📚 Disease Library</a></li>
+                <li><a href="analytics.html">📊 Analytics</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ── Page Header ─────────────────────────────── -->
+    <div class="container" style="padding-top:48px;padding-bottom:24px">
+        <div class="hero-tag fade-in">📚 Knowledge Base</div>
+        <h1 class="fade-in fade-in-delay-1">
+            Plant Disease <span class="gradient-text">Library</span>
+        </h1>
+        <p class="fade-in fade-in-delay-2" style="max-width:500px;margin-top:12px">
+            Browse all 10 diseases in our dataset with detailed symptoms, pathogens, and treatment guides.
+        </p>
+    </div>
+
+    <!-- ── Search & Filter ─────────────────────────── -->
+    <div class="container" style="padding-bottom:0">
+        <div class="search-row fade-in fade-in-delay-3">
+            <input id="search-input" class="search-input" type="text"
+                placeholder="🔍  Search disease, plant, or symptom..." />
+        </div>
+        <div class="search-row" style="gap:8px;margin-top:12px">
+            <button class="filter-btn active" data-plant="all">🌿 All</button>
+            <button class="filter-btn" data-plant="tomato">🍅 Tomato</button>
+            <button class="filter-btn" data-plant="potato">🥔 Potato</button>
+            <button class="filter-btn" data-plant="corn">🌽 Corn</button>
+            <button class="filter-btn" data-plant="apple">🍎 Apple</button>
+            <button class="filter-btn" data-plant="grape">🍇 Grape</button>
+        </div>
+    </div>
+
+    <!-- ── Disease Grid ────────────────────────────── -->
+    <div class="container section" style="padding-top:16px">
+        <div id="disease-grid" class="disease-grid">
+            <!-- Filled by app.js -->
+            <p style="color:var(--text-muted);grid-column:1/-1">Loading diseases...</p>
+        </div>
+    </div>
+
+    <!-- ── Footer ─────────────────────────────────── -->
+    <footer
+        style="text-align:center;padding:32px 24px;color:var(--text-muted);font-size:0.85rem;border-top:1px solid rgba(255,255,255,0.05);margin-top:20px">
+        🌿 PlantAI — MobileNetV3+CBAM · PlantVillage Dataset · Built with FastAPI &amp; PyTorch
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

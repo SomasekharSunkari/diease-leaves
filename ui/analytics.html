@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Analytics — PlantAI</title>
+    <meta name="description"
+        content="Model training performance, accuracy metrics, and per-class results for the plant disease AI." />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head>
+
+<body id="analytics-page">
+
+    <!-- ── Navigation ─────────────────────────────── -->
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="nav-logo">
+                <div class="nav-logo-icon">🌿</div>
+                PlantAI
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">🔍 Diagnose</a></li>
+                <li><a href="library.html">📚 Disease Library</a></li>
+                <li><a href="analytics.html" class="active">📊 Analytics</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ── Page Header ─────────────────────────────── -->
+    <div class="container" style="padding-top:48px;padding-bottom:24px">
+        <div class="hero-tag fade-in">📊 Performance Dashboard</div>
+        <h1 class="fade-in fade-in-delay-1">
+            Model <span class="gradient-text">Analytics</span>
+        </h1>
+        <p class="fade-in fade-in-delay-2" style="max-width:480px;margin-top:12px">
+            Training metrics, validation accuracy, and per-class performance of the AI model.
+        </p>
+    </div>
+
+    <div class="container section" style="padding-top:0">
+
+        <!-- Not trained message -->
+        <div id="not-trained-msg" class="warning-banner" style="display:none">
+            <div class="warning-banner-icon">🏋️</div>
+            <div>
+                <div class="warning-banner-text">
+                    <strong>Model hasn't been trained yet.</strong><br />
+                    Run <code>train.bat</code> to train the model. After training completes,
+                    refresh this page to see the full analytics dashboard.
+                </div>
+            </div>
+        </div>
+
+        <div id="analytics-content">
+
+            <!-- ── Stats Row ──────────────────────────── -->
+            <div class="stats-grid fade-in">
+                <div class="stat-card">
+                    <div id="stat-accuracy" class="stat-value">—</div>
+                    <div class="stat-label">Best Val Accuracy</div>
+                </div>
+                <div class="stat-card">
+                    <div id="stat-f1" class="stat-value">—</div>
+                    <div class="stat-label">Macro F1 Score</div>
+                </div>
+                <div class="stat-card">
+                    <div id="stat-epochs" class="stat-value">—</div>
+                    <div class="stat-label">Epochs Trained</div>
+                </div>
+                <div class="stat-card">
+                    <div id="stat-classes" class="stat-value">—</div>
+                    <div class="stat-label">Disease Classes</div>
+                </div>
+                <div class="stat-card">
+                    <div id="stat-imgsize" class="stat-value">—</div>
+                    <div class="stat-label">Input Image Size</div>
+                </div>
+            </div>
+
+            <!-- ── Training Curves ────────────────────── -->
+            <div class="chart-container fade-in fade-in-delay-1">
+                <div class="chart-title">📈 Training & Validation Accuracy / Loss</div>
+                <canvas id="training-chart" height="100"></canvas>
+            </div>
+
+            <!-- ── Per-Class Accuracy ─────────────────── -->
+            <div class="chart-container fade-in fade-in-delay-2">
+                <div class="chart-title">🎯 Per-Class Validation Accuracy</div>
+                <canvas id="class-chart" height="180"></canvas>
+            </div>
+
+            <!-- ── Model Info ─────────────────────────── -->
+            <div class="card fade-in fade-in-delay-3">
+                <h3 style="margin-bottom:16px">🧠 Model Architecture</h3>
+                <div class="model-info-grid">
+                    <div class="model-info-item">
+                        <div class="model-info-label">Architecture</div>
+                        <div id="model-arch" class="model-info-value">MobileNetV3-Large + CBAM</div>
+                    </div>
+                    <div class="model-info-item">
+                        <div class="model-info-label">Parameters</div>
+                        <div id="model-params" class="model-info-value">~5.4M</div>
+                    </div>
+                    <div class="model-info-item">
+                        <div class="model-info-label">Dataset</div>
+                        <div id="model-dataset" class="model-info-value">PlantVillage</div>
+                    </div>
+                    <div class="model-info-item">
+                        <div class="model-info-label">Input Size</div>
+                        <div id="model-imgsize" class="model-info-value">160×160</div>
+                    </div>
+                    <div class="model-info-item">
+                        <div class="model-info-label">Inference Engine</div>
+                        <div class="model-info-value">ONNX Runtime (CPU)</div>
+                    </div>
+                    <div class="model-info-item">
+                        <div class="model-info-label">Pretrained On</div>
+                        <div class="model-info-value">ImageNet</div>
+                    </div>
+                    <div class="model-info-item">
+                        <div class="model-info-label">Attention</div>
+                        <div class="model-info-value">CBAM (Channel + Spatial)</div>
+                    </div>
+                    <div class="model-info-item">
+                        <div class="model-info-label">Framework</div>
+                        <div class="model-info-value">PyTorch + ONNX</div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /analytics-content -->
+    </div>
+
+    <!-- ── Footer ─────────────────────────────────── -->
+    <footer
+        style="text-align:center;padding:32px 24px;color:var(--text-muted);font-size:0.85rem;border-top:1px solid rgba(255,255,255,0.05);margin-top:20px">
+        🌿 PlantAI — MobileNetV3+CBAM · PlantVillage Dataset · Built with FastAPI &amp; PyTorch
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
